@@ -134,7 +134,7 @@ class Daily2 < Prawn::Document
       is_dnr = true #false #@bulletin.report_date > Time.parse("2022-05-17")
       stations = is_dnr ? ["Дебальцево", "Донецк", "Амвросиевка", "Волноваха", "Мариуполь", "Седово"] :
         ["Донецк", "Дебальцево", "Амвросиевка", "Седово", "Красноармейск", "Волноваха", "Артемовск", "Мариуполь"]
-
+# Rails.logger.debug("My object>>>>>>>>>>>>>>>updated_telegrams: #{m_d.inspect}")
       stations.each.with_index do |s, j|
         a = [s]
         row = j #is_dnr ? num_row.index(j) : j

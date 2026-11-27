@@ -148,12 +148,17 @@ class Daily3 < Prawn::Document
       is_dnr = true #false #@bulletin.report_date > Time.parse("2022-05-17")
       stations = is_dnr ? ["Дебальцево", "Донецк", "Амвросиевка", "Волноваха", "Мариуполь", "Седово"] :
         ["Донецк", "Дебальцево", "Амвросиевка", "Седово", "Красноармейск", "Волноваха", "Артемовск", "Мариуполь"]
-
+# Rails.logger.debug("My object>>>>>>>>>>>>>>>updated_telegrams: #{m_d.inspect}")
       stations.each.with_index do |s, j|
         a = [s]
         row = j #is_dnr ? num_row.index(j) : j
         (0..8).each do |i|
-          a << m_d[row*9+i]
+          if m_d[row*9+i].to_f != -0.01
+            a << m_d[row*9+i]
+          else
+            a << '<0.5'
+          end
+          # a = '<0.5' if (!@bulletin.summer and i==5 and m_d[5].to_f==-0.01)
           # a << ((i==3 or i==4) and m_d[row*9+i].present? and m_d[row*9+i]=='0.0') ? '': m_d[row*9+i]
           #   ((m_d[row*9+i].to_f<0 and m_d[row*9+i].to_f>-0.5) ? '-0' : m_d[row*9+i].to_f.round) : 
           #   m_d[row*9+i])
@@ -172,11 +177,13 @@ class Daily3 < Prawn::Document
           p.row(1).height = 110
         end
       end
+      # Rails.logger.debug("My object>>>>>>>>>>>>>>>updated_telegrams: #{table_data.inspect}")
       table table_data, width: bounds.width, :column_widths => [95, 40, 40, 40, 40, 40, 40, 40, 40],:cell_style => { :inline_format => true } do |t|
         t.cells.padding = [1, 1]
         t.cells.align = :center
         t.column(0).align = :left
         t.column(3).background_color = "FFCCCC"
+        t.column(6).inline_format = false
         t.column(9).align = :left
         t.column(9).overflow = :shrink_to_fit
         (0..7).each {|i| 
